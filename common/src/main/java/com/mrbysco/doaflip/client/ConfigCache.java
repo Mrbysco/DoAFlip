@@ -1,9 +1,12 @@
 package com.mrbysco.doaflip.client;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class ConfigCache {
 	public static float flipChance = 0.2F;
@@ -27,7 +30,11 @@ public class ConfigCache {
 		mobs.clear();
 
 		for (String configValue : configValues) {
-			EntityType.byString(configValue).ifPresent(mobs::add);
+			byString(configValue).ifPresent(mobs::add);
 		}
+	}
+
+	public static Optional<EntityType<?>> byString(String id) {
+		return BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(id));
 	}
 }
