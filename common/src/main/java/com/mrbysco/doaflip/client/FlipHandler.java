@@ -82,7 +82,7 @@ public class FlipHandler {
 				float rotationAngle = 360.0F * progress + 180.0f * partialTicks / totalDuration;
 
 				//Rotate the entity around the X axis
-				poseStack.mulPose(Axis.XP.rotationDegrees(doesFrontFlip ? -rotationAngle : rotationAngle));
+				poseStack.rotateDegrees(Axis.XP, doesFrontFlip ? -rotationAngle : rotationAngle);
 
 				//Offset the entity to make it look like it's flipping around its center
 				poseStack.translate(0.0, -renderState.boundingBoxHeight / 2F, 0.0);
