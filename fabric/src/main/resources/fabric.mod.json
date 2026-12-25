@@ -18,9 +18,6 @@
   "entrypoints": {
     "client": [
       "com.mrbysco.doaflip.DoAFlipFabric"
-    ],
-    "modmenu": [
-      "com.mrbysco.doaflip.config.FlipModMenuIntegration"
     ]
   },
   "mixins": [
@@ -28,11 +25,11 @@
     "doaflip.fabric.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.5",
-    "minecraft": "~26.3",
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
     "java": ">=25",
     "fabric-api": "*",
-    "forgeconfigapiport": ">=26.3"
+    "forgeconfigapiport": ">=26.4"
   }
 }
   

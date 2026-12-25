@@ -6,7 +6,6 @@ import com.mrbysco.doaflip.FlipState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -56,7 +55,7 @@ public class FlipHandler {
 //				Constants.LOGGER.info("flipping because randomFloat: {} is lower than flipProbability: {}", randomFloat, flipProbability);
 				//Calculate total duration of the flip animation based on the distance from the ground
 				//The higher the distance, the longer the flip (capped at 1.5 seconds)
-				float totalDuration = (float) Mth.clamp(distanceFromGround * 1F, 5F, 30.0F);
+				float totalDuration = (float) Math.clamp(distanceFromGround * 1F, 5F, 30.0F);
 
 				persistentData.putFloat(FLIP_START_TICK_KEY, renderState.ageInTicks);
 				persistentData.putFloat(FLIP_PROGRESS_KEY, 0.0f);

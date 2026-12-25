@@ -20,22 +20,22 @@ public class LivingEntityRendererMixin<T extends LivingEntity, S extends LivingE
 			method = "setupRotations(Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;FF)V",
 			at = @At("RETURN")
 	)
-	public void doaflip$setupRotations(S renderState, PoseStack poseStack, float $$2, float $$3, CallbackInfo ci) {
-		FlipHandler.doFlipping(renderState, poseStack, renderState.ageInTicks);
+	public void doaflip$setupRotations(S state, PoseStack poseStack, float bodyRot, float entityScale, CallbackInfo ci) {
+		FlipHandler.doFlipping(state, poseStack, state.ageInTicks);
 	}
 
 	@Inject(
 			method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
 			at = @At("RETURN")
 	)
-	public void doaflip$extractRenderState(T livingEntity, S renderState, float partialTick, CallbackInfo ci) {
-		if (renderState instanceof FlipState flipState) {
-			flipState.doAFlip$setCanFlip(FlipHandler.canFlip(livingEntity));
-			flipState.doAFlip$setFlying(livingEntity instanceof Player player && player.getAbilities().flying);
-			flipState.doAFlip$setResetData(livingEntity.onGround() || livingEntity.isInWater() || livingEntity.isVehicle());
-			flipState.doAFlip$setIsFalling(livingEntity.getDeltaMovement().y < 0 || (livingEntity instanceof Player && livingEntity.getDeltaMovement().y == 0.419875D));
-			flipState.doAFlip$setDistanceFromGround(FlipHandler.getDistanceFromGround(livingEntity));
-			flipState.doAFlip$setPersistentData(Services.PLATFORM.getPersistentData(livingEntity));
+	public void doaflip$extractRenderState(T entity, S state, float partialTicks, CallbackInfo ci) {
+		if (state instanceof FlipState flipState) {
+			flipState.doAFlip$setCanFlip(FlipHandler.canFlip(entity));
+			flipState.doAFlip$setFlying(entity instanceof Player player && player.getAbilities().flying);
+			flipState.doAFlip$setResetData(entity.onGround() || entity.isInWater() || entity.isVehicle());
+			flipState.doAFlip$setIsFalling(entity.getDeltaMovement().y < 0 || (entity instanceof Player && entity.getDeltaMovement().y == 0.419875D));
+			flipState.doAFlip$setDistanceFromGround(FlipHandler.getDistanceFromGround(entity));
+			flipState.doAFlip$setPersistentData(Services.PLATFORM.getPersistentData(entity));
 		}
 	}
 }

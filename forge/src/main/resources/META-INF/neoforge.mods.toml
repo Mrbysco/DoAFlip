@@ -16,7 +16,7 @@ Makes mobs do a flip!
 [[dependencies.doaflip]]
 modId="minecraft"
 type="required"
-versionRange="[26.3,)"
+versionRange="[26.4,)"
 ordering="NONE"
 side="BOTH"
 [[mixins]]
